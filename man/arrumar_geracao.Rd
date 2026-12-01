@@ -12,7 +12,7 @@ arrumar_geracao(geracao, cadastro)
 \item{cadastro}{Cadastro produzido por \code{\link[=ler_cadastro]{ler_cadastro()}}.}
 }
 \value{
-Tibble com uma linha por usina, ano e mês, os meses em ordem
+Objeto da classe \code{solcoop}, um tibble com uma linha por usina, ano e mês, os meses em ordem
 de calendário, os dados do cadastro e a geração relativa em MWh/kWp.
 }
 \description{

@@ -86,7 +86,7 @@ ler_geracao <- function(ano, arquivo = caminho_dados(sprintf("geracao_%d.csv", a
 #'
 #' @param geracao Lista de tabelas anuais produzidas por [ler_geracao()].
 #' @param cadastro Cadastro produzido por [ler_cadastro()].
-#' @returns Tibble com uma linha por usina, ano e mês, os meses em ordem
+#' @returns Objeto da classe \code{solcoop}, um tibble com uma linha por usina, ano e mês, os meses em ordem
 #'   de calendário, os dados do cadastro e a geração relativa em MWh/kWp.
 #' @examples
 #' anuais <- lapply(2023:2025, ler_geracao)
@@ -106,7 +106,7 @@ arrumar_geracao <- function(geracao, cadastro) {
     all(medicoes$codigo %in% cadastro$codigo)
   )
 
-  medicoes |>
+  dados <- medicoes |>
     tidyr::pivot_longer(
       cols = dplyr::all_of(meses_calendario),
       names_to = "mes", values_to = "energia_mwh"
@@ -114,4 +114,7 @@ arrumar_geracao <- function(geracao, cadastro) {
     dplyr::mutate(mes = factor(.data$mes, levels = meses_calendario)) |>
     dplyr::left_join(cadastro, by = "codigo", relationship = "many-to-one") |>
     dplyr::mutate(energia_mwh_por_kwp = .data$energia_mwh / .data$potencia_kwp)
+
+  class(dados) <- c("solcoop", class(dados))
+  dados
 }
