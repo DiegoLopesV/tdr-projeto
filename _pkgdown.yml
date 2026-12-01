@@ -1,0 +1,18 @@
+url: https://diegolopesv.github.io/tdr-projeto/
+lang: pt
+template:
+  bootstrap: 5
+
+reference:
+  - title: Dados e leitura
+    contents:
+      - geracao_solar
+      - caminho_dados
+      - ler_cadastro
+      - ler_geracao
+      - arrumar_geracao
+
+  - title: Métodos e resumos
+    contents:
+      - metodos-solcoop
+      - resumos
