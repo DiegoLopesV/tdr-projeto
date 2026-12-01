@@ -1,0 +1,96 @@
+---
+title: "Geração de energia solar"
+lang: pt-BR
+vignette: >
+  %\VignetteIndexEntry{Geração de energia solar}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+execute:
+  echo: false
+---
+
+```{r}
+library(solcoop)
+
+cadastro <- ler_cadastro()
+unidades <- resumir_unidades(geracao_solar)
+codigos_medidos <- unique(unidades$codigo)
+sem_medicao <- cadastro[!cadastro$codigo %in% codigos_medidos, ]
+
+conferencia <- summary(geracao_solar)
+meses <- resumir_meses(geracao_solar)
+anos <- resumir_anos(geracao_solar)
+categorias <- resumir_categorias(geracao_solar)
+maior_mes <- meses[which.max(meses$media_mwh_por_kwp), ]
+menor_mes <- meses[which.min(meses$media_mwh_por_kwp), ]
+maior_categoria <- categorias[which.max(categorias$media_mwh_por_kwp), ]
+menor_categoria <- categorias[which.min(categorias$media_mwh_por_kwp), ]
+
+primeiro <- anos[1, ]
+ultimo <- anos[nrow(anos), ]
+variacao <- 100 * (ultimo$media_mwh_por_kwp / primeiro$media_mwh_por_kwp - 1)
+
+numero <- function(x, casas) {
+  formatC(x, format = "f", digits = casas, decimal.mark = ",")
+}
+```
+
+## Os dados
+
+Os dados simulados para o login **diegolopesv** descrevem a geração mensal
+de energia das usinas solares de uma cooperativa. O cadastro tem
+`r nrow(cadastro)` usinas, das quais `r length(codigos_medidos)` têm
+medições. A unidade **`r sem_medicao$nome`** (`r sem_medicao$codigo`)
+está sem medições no período.
+
+Cada linha representa um mês de uma usina em um ano. A energia é medida
+em MWh. A medida relativa divide a energia pela potência instalada em kWp.
+Os meses sem registro ficam como `NA` e são excluídos das médias. Os totais
+incluem somente a energia registrada.
+
+As contagens de meses sem registro e os totais anuais abaixo coincidem
+com os valores do `LEIA-ME.txt` distribuído com os dados.
+
+```{r}
+knitr::kable(
+  conferencia, digits = 1,
+  col.names = c("Ano", "Linhas", "Meses sem registro", "Energia registrada (MWh)"),
+  format.args = list(decimal.mark = ",")
+)
+```
+
+## Sazonalidade
+
+Considerando os três anos, **`r maior_mes$mes`** teve a maior média
+mensal, de `r numero(maior_mes$media_mwh_por_kwp, 4)` MWh/kWp.
+A menor média foi em **`r menor_mes$mes`**, com
+`r numero(menor_mes$media_mwh_por_kwp, 4)` MWh/kWp.
+
+```{r}
+#| fig-alt: "Gráfico em linha da geração relativa média por mês, de janeiro a dezembro."
+#| fig-width: 7
+#| fig-height: 4
+
+ggplot2::ggplot(meses, ggplot2::aes(mes, media_mwh_por_kwp, group = 1)) +
+  ggplot2::geom_line(linewidth = 0.9, colour = "#226356") +
+  ggplot2::geom_point(size = 2.2, colour = "#226356") +
+  ggplot2::scale_y_continuous(labels = function(x) numero(x, 2)) +
+  ggplot2::labs(x = "Mês", y = "Geração relativa média (MWh/kWp)") +
+  ggplot2::theme_minimal()
+```
+
+## Variação entre `r primeiro$ano` e `r ultimo$ano`
+
+A média da geração relativa passou de `r numero(primeiro$media_mwh_por_kwp, 4)`
+MWh/kWp em `r primeiro$ano` para `r numero(ultimo$media_mwh_por_kwp, 4)`
+MWh/kWp em `r ultimo$ano`, uma variação de **`r numero(variacao, 2)`%**.
+A variação resulta da razão entre a última e a primeira média, menos um,
+multiplicada por cem.
+
+## Diferenças entre categorias
+
+A categoria **`r maior_categoria$estrutura`** teve a maior média da geração
+relativa, de `r numero(maior_categoria$media_mwh_por_kwp, 4)` MWh/kWp.
+A menor foi a da categoria **`r menor_categoria$estrutura`**, com
+`r numero(menor_categoria$media_mwh_por_kwp, 4)` MWh/kWp. Cada medição
+mensal registrada tem o mesmo peso na média de sua categoria.
