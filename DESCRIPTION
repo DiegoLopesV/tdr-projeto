@@ -1,0 +1,16 @@
+Package: solcoop
+Title: Geração de Energia Solar de uma Cooperativa
+Version: 0.0.0.9000
+Authors@R: 
+    person("Diego", "Lopes Vieira", , "diego.vieira@asibras.com", role = c("aut", "cre"))
+Description: Organiza e resume dados simulados de geração mensal de
+    energia das usinas solares de uma cooperativa entre 2023 e 2025.
+    Compara a geração por potência instalada entre usinas, estruturas e
+    períodos.
+License: GPL (>= 3)
+Depends: 
+    R (>= 4.1.0)
+Config/roxygen2/version: 8.1.1
+Encoding: UTF-8
+Language: pt-BR
+Roxygen: list(markdown = TRUE)
