@@ -1,6 +1,6 @@
 Package: solcoop
 Title: Geração de Energia Solar de uma Cooperativa
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     person("Diego", "Lopes Vieira", , "diego.vieira@asibras.com", role = c("aut", "cre"))
 Description: Organiza e resume dados simulados de geração mensal de
