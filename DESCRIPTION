@@ -14,3 +14,8 @@ Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 Language: pt-BR
 Roxygen: list(markdown = TRUE)
+Imports: 
+    dplyr (>= 1.1.1),
+    readr,
+    rlang,
+    tidyr
