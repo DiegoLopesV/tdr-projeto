@@ -7,7 +7,7 @@
 ## Citação
 
 Fonte:
-[`DESCRIPTION`](https://github.com/DiegoLopesV/tdr-projeto/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/DiegoLopesV/tdr-projeto/blob/v0.1.0/DESCRIPTION)
 
 Lopes Vieira D (2026). *solcoop: Geração de Energia Solar de uma
 Cooperativa*. R package version 0.1.0,
